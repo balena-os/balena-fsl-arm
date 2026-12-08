@@ -1,4 +1,29 @@
 - commits:
+    - subject: Update balena-yocto-scripts to bb941fbbf81d3a4dd1837ff211e7bfcb6e737741
+      hash: 1e35799ab288e1f69028b2b92060eb7e8138d8bd
+      body: Update balena-yocto-scripts
+      footer:
+        Changelog-entry: Update balena-yocto-scripts to bb941fbbf81d3a4dd1837ff211e7bfcb6e737741
+        changelog-entry: Update balena-yocto-scripts to bb941fbbf81d3a4dd1837ff211e7bfcb6e737741
+      author: balena-renovate[bot]
+      nested:
+        - commits:
+            - subject: Update js-yaml to v5
+              hash: fd2d110ec81fefa5c2f1dbe1bdaacd68c2bd4f8b
+              body: |
+                Update js-yaml from 3.15.2 to 5.5.0
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-yocto-scripts-1.44.11
+          title: ""
+          date: 2026-12-07T21:05:33.696Z
+  version: 9.3.2+rev1
+  title: ""
+  date: 2026-12-08T02:36:17.791Z
+- commits:
     - subject: Update layers/meta-balena to 465576c0a75b202a06074c645f1fea0af81861ca
       hash: ab9a18cacf375f7f0dc0fdb01a0e6dbfb6fcb846
       body: Update layers/meta-balena
