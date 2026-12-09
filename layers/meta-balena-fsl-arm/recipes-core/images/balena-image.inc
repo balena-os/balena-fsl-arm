@@ -40,8 +40,8 @@ BALENA_BOOT_PARTITION_FILES:emgw3 = " \
 IMAGE_INSTALL:append:nitrogen8mm = " \
 	firmware-imx-8m \
 	kernel-module-imx-gpu-viv \
-	kernel-module-qcacld \
-	linux-firmware-bdsdmac \
+	kernel-module-bdsdmac-backports \
+	bdsdmac-firmware \
 	u-boot-script-boundary \
 	kernel-devicetree \
 "
@@ -54,7 +54,6 @@ IMAGE_INSTALL:append:emgw3 = " \
 
 IMAGE_INSTALL:append:imx8mm-lpddr4-evk = " \
        firmware-imx-8m \
-       linux-firmware-bdsdmac \
        linux-firmware-iwlwifi \
        kernel-devicetree \
        pciutils \
