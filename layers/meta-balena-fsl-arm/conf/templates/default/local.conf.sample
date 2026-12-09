@@ -63,4 +63,4 @@ HOSTTOOLS += "docker iptables"
 INHERIT += "cyclonedx-export"
 
 # Configure size optimization for the kernel & the rootfs
-FULL_OPTIMIZATION = "-Os -pipe ${DEBUG_FLAGS}"
+FULL_OPTIMIZATION = "-Os ${DEBUG_LEVELFLAG}"
