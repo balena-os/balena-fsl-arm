@@ -1,0 +1,69 @@
+From de53503b0e54ee49e17f1a1943361a7cd20f923e Mon Sep 17 00:00:00 2001
+From: Jan Kiszka <jan.kiszka@siemens.com>
+Date: Sat, 22 Apr 2023 16:42:48 +0200
+Subject: [PATCH] tools: Fall back to importlib_resources on Python 3.6
+
+importlib.resources became part of 3.7 only. Allow using distros with
+3.6 and the importlib_resources backport.
+
+Signed-off-by: Jan Kiszka <jan.kiszka@siemens.com>
+Reviewed-by: Simon Glass <sjg@chromium.org>
+Upstream-Status: Backport [boundarydevices/u-boot boundary-v2022.04 de53503b0e]
+
+---
+ tools/binman/control.py   | 5 +++++
+ tools/buildman/control.py | 5 +++++
+ tools/patman/main.py      | 5 +++++
+ 3 files changed, 15 insertions(+)
+
+diff --git a/tools/binman/control.py b/tools/binman/control.py
+index a179f78129..070557b35e 100644
+--- a/tools/binman/control.py
++++ b/tools/binman/control.py
+@@ -7,6 +7,11 @@
+ 
+ from collections import OrderedDict
+ import glob
++try:
++    import importlib.resources
++except ImportError:
++    # for Python 3.6
++    import importlib_resources
+ import os
+ import pkg_resources
+ import re
+diff --git a/tools/buildman/control.py b/tools/buildman/control.py
+index 8f4810bc3e..fbd79384aa 100644
+--- a/tools/buildman/control.py
++++ b/tools/buildman/control.py
+@@ -3,6 +3,11 @@
+ #
+ 
+ import multiprocessing
++try:
++    import importlib.resources
++except ImportError:
++    # for Python 3.6
++    import importlib_resources
+ import os
+ import shutil
+ import subprocess
+diff --git a/tools/patman/main.py b/tools/patman/main.py
+index 2a2ac45709..024bb87a72 100755
+--- a/tools/patman/main.py
++++ b/tools/patman/main.py
+@@ -7,6 +7,11 @@
+ """See README for more information"""
+ 
+ from argparse import ArgumentParser
++try:
++    import importlib.resources
++except ImportError:
++    # for Python 3.6
++    import importlib_resources
+ import os
+ import re
+ import shutil
+-- 
+2.53.0
+
