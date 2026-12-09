@@ -3,7 +3,7 @@ From: Alexandru Costache <alexandru@balena.io>
 Date: Thu, 15 Apr 2021 12:11:18 +0200
 Subject: [PATCH] bootscript-n8mm-dwe: Integrate with BalenaOS
 
-Upstream-status: Inappropriate [configuration]
+Upstream-Status: Inappropriate [configuration]
 Signed-off-by: Alexandru Costache <alexandru@balena.io>
 ---
  .../boundary/bootscripts/bootscript-yocto.txt | 61 +++++++++++++++----

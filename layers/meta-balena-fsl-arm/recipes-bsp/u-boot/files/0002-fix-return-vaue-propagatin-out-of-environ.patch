@@ -54,7 +54,7 @@ Fixes: 8c4e3b79bd0 ("cmd: exit: Fix return value")
 Reviewed-by: Hector Palacios <hector.palacios@digi.com>
 Signed-off-by: Marek Vasut <marex@denx.de>
 
-Upstream-status: Inappropriate [backport]
+Upstream-Status: Backport [upstream U-Boot "cmd: exit: Fix return value propagation out of environment scripts"]
 Signed-off-by: Alexandru Costache <alexandru@balena.io>
 ---
  cmd/exit.c             |  7 +++++--
