@@ -70,3 +70,9 @@ BALENA_STATE_SIZE:nitrogen8mm-dwe = "20480"
 IMAGE_ROOTFS_SIZE:nitrogen8mm = "327680"
 BALENA_BOOT_SIZE:nitrogen8mm = "40960"
 BALENA_STATE_SIZE:nitrogen8mm = "20480"
+
+# systemd recommends systemd-mime, which brings shared-mime-info-data
+# (about 5 MiB of MIME type definitions) that balenaOS does not use.
+# meta-balena's BAD_RECOMMENDATIONS for shared-mime-info does not catch it
+# because systemd-mime depends on it.
+BAD_RECOMMENDATIONS += "systemd-mime"
