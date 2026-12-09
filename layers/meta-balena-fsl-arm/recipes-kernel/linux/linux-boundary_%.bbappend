@@ -76,3 +76,10 @@ BALENA_CONFIGS:append:nitrogen8mm = " bluetooth-module"
 BALENA_CONFIGS[bluetooth-module] = " \
     CONFIG_BT=m \
 "
+
+# The initramfs is bundled into the kernel image, which is stored in the root
+# filesystem. kernel.bbclass passes CONFIG_INITRAMFS_SOURCE only on the make
+# command line of the bundle build, so the built-in initramfs compression
+# choice (which depends on a non-empty INITRAMFS_SOURCE) is never set and the
+# kernel embeds the cpio uncompressed. Select gzip the same way.
+KERNEL_EXTRA_ARGS:append:nitrogen8mm = " CONFIG_INITRAMFS_COMPRESSION_GZIP=y"
