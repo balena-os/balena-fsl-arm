@@ -1,13 +1,30 @@
+# The Boundary kernel blocks every Bluetooth rfkill switch when it registers:
+# its net/rfkill/core.c adds a bluetooth_default_state parameter, which
+# mainline Linux does not have, and defaults it to 0 (radio off), since
+# "rfkill: core: bluetooth defaults to blocked" (927134a3ccc5, 2018) in
+# github.com/boundarydevices/linux. On a newly flashed board systemd-rfkill
+# has no saved state to restore, so hci0 stays soft blocked, bluetoothd
+# reports it as off-blocked and cannot power it on.
+#
+# Since the first nitrogen8mm release this service has run
+# "rfkill unblock bluetooth" after the Bluetooth device appears, and so has
+# hidden that default. It used to wait for the ttymxc0 tty that hciattach
+# attached, and then ran "hciconfig hci0 up". From the 6.1 kernel on, the
+# kernel QCA driver attaches the module and creates hci0 itself, and
+# bluetoothd powers it on (AutoEnable) once it is unblocked, so the service
+# now starts when hci0 appears and only unblocks.
+#
+# The unblock applies to all Bluetooth switches, also bt2-rfkill on emgw3.
+# As on earlier releases, it runs at every boot and so undoes a block saved
+# by systemd-rfkill. The ordering after systemd-rfkill.service only applies
+# when both start in the same transaction.
 [Unit]
-Description=Nitrogen8M Mini bluetooth hci0 bring-up script
-After=nitrogen8mm-bluetooth.service
-
-[Install]
-WantedBy=multi-user.target
+Description=Unblock the Bluetooth radios of the Nitrogen8M Mini family
+After=sys-subsystem-bluetooth-devices-hci0.device systemd-rfkill.service
 
 [Service]
 Type=oneshot
+ExecStart=/usr/sbin/rfkill unblock bluetooth
 
-# Use this service file approach to bring up hci0 for now
-# since an udev rule for this does not work at startup, only at runtime
-ExecStart=/bin/bash -c 'while [ ! -d /sys/devices/platform/soc\@0/30800000.bus/30800000.spba-bus/30860000.serial/tty/ttymxc0/device ]; do sleep 1; done; rfkill unblock bluetooth; /usr/bin/hciconfig hci0 up'
+[Install]
+WantedBy=sys-subsystem-bluetooth-devices-hci0.device
