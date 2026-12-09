@@ -42,6 +42,7 @@ IMAGE_INSTALL:append:nitrogen8mm = " \
 	kernel-module-imx-gpu-viv \
 	kernel-module-bdsdmac-backports \
 	bdsdmac-firmware \
+	bluetooth-scripts \
 	u-boot-script-boundary \
 	kernel-devicetree \
 "
