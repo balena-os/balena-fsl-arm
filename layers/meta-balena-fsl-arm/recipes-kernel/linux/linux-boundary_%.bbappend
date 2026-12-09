@@ -68,3 +68,11 @@ BALENA_CONFIGS[no-acpi-efi] = " \
     CONFIG_ACPI=n \
     CONFIG_EFI=n \
 "
+
+# The Summit backports (kernel-module-bdsdmac-backports) provide the
+# Bluetooth stack, so it must not be built into the kernel. cfg80211
+# and mac80211 are already modules (kernel-balena).
+BALENA_CONFIGS:append:nitrogen8mm = " bluetooth-module"
+BALENA_CONFIGS[bluetooth-module] = " \
+    CONFIG_BT=m \
+"
