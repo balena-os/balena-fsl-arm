@@ -71,6 +71,16 @@ IMAGE_ROOTFS_SIZE:nitrogen8mm = "327680"
 BALENA_BOOT_SIZE:nitrogen8mm = "40960"
 BALENA_STATE_SIZE:nitrogen8mm = "20480"
 
+# imx-boot is part of BALENA_BOOT_PARTITION_FILES, which the boot partition
+# collects from DEPLOY_DIR_IMAGE, but meta-balena only makes
+# do_image_balenaos_img wait for the bootloader deploy. Wait for the recipe
+# that deploys imx-boot: u-boot-boundary (imx-boot-container) on the
+# nitrogen8mm family, imx-boot on imx8mm-lpddr4-evk.
+IMX_BOOT_DEPLOY_TASK = ""
+IMX_BOOT_DEPLOY_TASK:nitrogen8mm = "virtual/bootloader:do_deploy"
+IMX_BOOT_DEPLOY_TASK:imx8mm-lpddr4-evk = "imx-boot:do_deploy"
+do_resin_boot_dirgen_and_deploy[depends] += "${IMX_BOOT_DEPLOY_TASK}"
+
 # systemd recommends systemd-mime, which brings shared-mime-info-data
 # (about 5 MiB of MIME type definitions) that balenaOS does not use.
 # meta-balena's BAD_RECOMMENDATIONS for shared-mime-info does not catch it
