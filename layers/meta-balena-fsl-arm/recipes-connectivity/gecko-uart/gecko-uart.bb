@@ -7,17 +7,19 @@ SRC_URI = "file://sl-uart.service \
 	   file://sl-uart.sh \
 "
 
+S = "${UNPACKDIR}"
+
 inherit systemd
 
 do_install:append() {
 
     if ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'true', 'false', d)}; then
         install -d ${D}${systemd_unitdir}/system
-        install -m 644 ${WORKDIR}/sl-uart.service ${D}${systemd_unitdir}/system
+        install -m 644 ${UNPACKDIR}/sl-uart.service ${D}${systemd_unitdir}/system
     fi
 
 	install -d ${D}${datadir}/gecko-uart/
-	install -m 755 ${WORKDIR}/sl-uart.sh ${D}${datadir}/gecko-uart/
+	install -m 755 ${UNPACKDIR}/sl-uart.sh ${D}${datadir}/gecko-uart/
 }
 
 FILES:${PN} += "/usr/share/gecko-uart/*"
