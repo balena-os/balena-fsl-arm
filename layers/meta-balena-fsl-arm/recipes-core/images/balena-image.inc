@@ -29,7 +29,7 @@ IMAGE_CMD:balenaos-img:append:imx8mm-lpddr4-evk () {
 }
 
 # up the rootfs size to be safe for future increases
-IMAGE_ROOTFS_SIZE:emgw3="409600"
+IMAGE_ROOTFS_SIZE:emgw3 = "409600"
 
 BALENA_BOOT_PARTITION_FILES:emgw3 = " \
     imx8mm-em.dtb:/imx8mm-em.dtb \

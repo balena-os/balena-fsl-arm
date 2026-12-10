@@ -6,7 +6,7 @@ inherit kernel-resin
 # and is set in meta-freescale-third-party linux-boundary recipe.
 
 # Disable commit SHA in kernel version string
-SCMVERSION="n"
+SCMVERSION = "n"
 
 SRC_URI:append = " \
 	file://imx8mm-sbc-add-no-cqe-for-eMMC.patch \
