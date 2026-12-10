@@ -1,9 +1,11 @@
-# Resin.io layer for meta-freescale[-3rdparty] and meta-solidrun-arm-imx6 supported boards
+# balenaOS layer for meta-freescale[-3rdparty] supported boards
 
 ## Description
-This repository enables building resin.io for select iMX6 based machines. These include
-boards supported by meta-freescale,meta-freescale-3rdparty,meta-solidrun-arm-imx6
+This repository enables building balenaOS for select i.MX8M Mini based machines.
+These include boards supported by meta-freescale and meta-freescale-3rdparty.
 
 ## Supported machines
-* nitrogen6x
-* solidrun-imx6 (cubox-i,hummingboard,hummingboard2)
+* emgw3
+* imx8mm-lpddr4-evk
+* nitrogen8mm
+* nitrogen8mm-dwe

@@ -1,11 +1,7 @@
 # Supported machines
 #MACHINE ?= "emgw3"
-#MACHINE ?= "nitrogen6x"
-#MACHINE ?= "solidrun-imx6"
-#MACHINE ?= "nitrogen6xq2g"
 #MACHINE ?= "nitrogen8mm"
 #MACHINE ?= "nitrogen8mm-dwe"
-#MACHINE ?= "solidrun-n6g"
 
 # More info meta-resin/README.md
 #TARGET_REPOSITORY ?= ""
