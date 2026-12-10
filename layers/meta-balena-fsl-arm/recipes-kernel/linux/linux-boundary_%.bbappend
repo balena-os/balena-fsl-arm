@@ -77,6 +77,21 @@ BALENA_CONFIGS[bluetooth-module] = " \
     CONFIG_BT=m \
 "
 
+# Build nfnetlink in. systemd (PID 1) opens a NETLINK_NETFILTER socket early
+# in the boot. With nfnetlink as a module (selected by CONFIG_NF_TABLES=m from
+# kernel-balena), the kernel loads it on demand and PID 1 waits for modprobe.
+# do_init_module() calls async_synchronize_full(), so that load also waits for
+# every pending asynchronous probe, such as a USB storage device spinning up.
+# A card reader without a card made PID 1 wait for about 10 seconds, and the
+# 10 second systemd hardware watchdog reset the board. NETFILTER_NETLINK has no
+# prompt, so build it in through an option that selects it: the conntrack
+# netlink interface.
+BALENA_CONFIGS:append:nitrogen8mm = " nfnetlink-builtin"
+BALENA_CONFIGS[nfnetlink-builtin] = " \
+    CONFIG_NF_CT_NETLINK=y \
+    CONFIG_NETFILTER_NETLINK=y \
+"
+
 # The initramfs is bundled into the kernel image, which is stored in the root
 # filesystem. kernel.bbclass passes CONFIG_INITRAMFS_SOURCE only on the make
 # command line of the bundle build, so the built-in initramfs compression
