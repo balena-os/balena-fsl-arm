@@ -1,5 +1,5 @@
-UBOOT_KCONFIG_SUPPORT="1"
-BALENA_UBOOT_DEVICE_TYPES="usb mmc"
+UBOOT_KCONFIG_SUPPORT = "1"
+BALENA_UBOOT_DEVICE_TYPES = "usb mmc"
 inherit resin-u-boot
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
