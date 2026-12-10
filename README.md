@@ -45,7 +45,7 @@ Additional host tools need to be installed for native builds to work.
 * Edit the `local.conf` in the `build/conf` directory
 
 * Prepare build's shell environment
-    `source layers/poky/oe-init-build-env`
+    `source layers/openembedded-core/oe-init-build-env`
 
 * Run bitbake (see message outputted when you sourced above for examples)
 
