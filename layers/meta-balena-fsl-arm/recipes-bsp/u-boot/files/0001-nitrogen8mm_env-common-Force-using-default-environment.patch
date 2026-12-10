@@ -12,7 +12,7 @@ If the eMMC stored env size is for instance 0x3000, on a
 fw_env.config will look like this:
 /dev/mmcblk0boot0  0x3fd000          0x3000         0x1000
 
-Upstream-status: Inappropriate [configuration]
+Upstream-Status: Inappropriate [configuration]
 Signed-off-by: Alexandru Costache <alexandru@balena.io>
 ---
  env/common.c | 11 +++++++++++

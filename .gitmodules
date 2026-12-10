@@ -1,11 +1,19 @@
-[submodule "layers/poky"]
-	path = layers/poky
-	url = https://github.com/balena-os/poky
-	branch = kirkstone
+[submodule "layers/openembedded-core"]
+	path = layers/openembedded-core
+	url = https://git.openembedded.org/openembedded-core
+	branch = wrynose
+[submodule "layers/bitbake"]
+	path = layers/bitbake
+	url = https://git.openembedded.org/bitbake
+	branch = 2.18
+[submodule "layers/meta-yocto"]
+	path = layers/meta-yocto
+	url = https://git.yoctoproject.org/meta-yocto
+	branch = wrynose
 [submodule "layers/meta-openembedded"]
 	path = layers/meta-openembedded
 	url = https://github.com/openembedded/meta-openembedded.git
-	branch = kirkstone
+	branch = wrynose
 [submodule "layers/meta-balena"]
 	path = layers/meta-balena
 	url = https://github.com/balena-os/meta-balena.git
@@ -17,28 +25,20 @@
 [submodule "layers/meta-freescale"]
 	path = layers/meta-freescale
 	url = https://github.com/Freescale/meta-freescale.git
-	branch = kirkstone
+	branch = wrynose
 [submodule "layers/meta-freescale-3rdparty"]
 	path = layers/meta-freescale-3rdparty
 	url = https://github.com/Freescale/meta-freescale-3rdparty.git
-	branch = kirkstone
-[submodule "layers/meta-solidrun-arm-imx6"]
-	path = layers/meta-solidrun-arm-imx6
-	url = https://github.com/SolidRun/meta-solidrun-arm-imx6.git
-	branch = kirkstone
-[submodule "layers/meta-boundary"]
-	path = layers/meta-boundary
-	url = https://github.com/boundarydevices/meta-boundary
-	branch = kirkstone
-[submodule "layers/meta-solidrun-solidsense"]
-	path = layers/meta-solidrun-solidsense
-	url = https://github.com/SolidRun/meta-solidrun-solidsense
-	branch = main
+	branch = wrynose
 [submodule "contracts"]
 	path = contracts
 	url = https://github.com/balena-io/contracts.git
 	branch = master
+[submodule "layers/meta-summit-radio"]
+	path = layers/meta-summit-radio
+	url = https://github.com/Ezurio/meta-summit-radio.git
+	branch = lrd-14.8.0.x
 [submodule "layers/meta-cyclonedx"]
 	path = layers/meta-cyclonedx
 	url = https://github.com/balena-os/meta-cyclonedx
-	branch = kirkstone
+	branch = main

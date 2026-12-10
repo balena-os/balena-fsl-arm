@@ -6,7 +6,7 @@ Subject: [PATCH] arm64: dts: imx8mm-sbc: add no-cqe for eMMC
 BD recommends having CQE disabled for the SBC too
 to avoid freezes in case of cqe errors.
 
-Upstream-status: Inappropriate [configuration]
+Upstream-Status: Inappropriate [configuration]
 Signed-off-by: Florin Sarbu <florin@balena.io>
 ---
  arch/arm64/boot/dts/freescale/imx8mmn-nitrogen8mm_rev2.dtsi | 1 +
