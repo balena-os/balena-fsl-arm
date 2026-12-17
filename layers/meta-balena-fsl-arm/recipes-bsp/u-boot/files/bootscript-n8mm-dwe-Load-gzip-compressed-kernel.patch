@@ -1,0 +1,60 @@
+From: guille-vega <guillermo.vega@balena.io>
+Subject: [PATCH] bootscript-yocto.txt: Load a gzip-compressed kernel
+
+Load boot/Image.gz to a staging address and unzip it into a_zImage, on
+both the balenaOS and the flasher paths, so the kernel stored in the
+root filesystem can be compressed. unzip sets filesize to the
+decompressed size, so the balena kernel CRC checks keep working on
+a_zImage.
+
+If boot/Image.gz is not there, load the uncompressed boot/Image.
+Releases before Wrynose store the kernel uncompressed, and the
+bootcount fallback (rollback-altboot) boots their root partition
+with this script, without running their hooks.
+
+Upstream-Status: Inappropriate [balenaOS specific]
+---
+diff --git a/board/boundary/bootscripts/bootscript-yocto.txt b/board/boundary/bootscripts/bootscript-yocto.txt
+index 62ce8a7..4df42d2 100644
+--- a/board/boundary/bootscripts/bootscript-yocto.txt
++++ b/board/boundary/bootscripts/bootscript-yocto.txt
+@@ -15,7 +15,10 @@ elif itest.s x6SX == "x${cpu3}" || itest.s x6U == "x${cpu2}" || itest.s x7D == "
+ 	a_base=0x80000000
+ elif itest.s x8M == "x${cpu2}"; then
+ 	a_base=0x40000000
+-	kernelimage=Image
++	kernelimage=Image.gz
++	# Releases before Wrynose store the kernel uncompressed, and
++	# U-Boot can fall back to them without running their hooks
++	kernelimage_raw=Image
+ 	bootcommand=booti
+ elif itest.s x8U == "x${cpu2}"; then
+ 	a_base=0x80000000
+@@ -27,6 +30,7 @@ setexpr a_script  ${a_base} + 0x00800000
+ setexpr a_zImage  ${a_base} + 0x00800000
+ setexpr a_fdt     ${a_base} + 0x03C00000
+ setexpr a_initrd  ${a_base} + 0x03100000
++setexpr a_zImage_gz ${a_base} + 0x08000000
+ setexpr a_reset_cause_marker ${a_base} + 0x80
+ setexpr a_reset_cause	     ${a_base} + 0x84
+ 
+@@ -234,13 +238,17 @@ fi;
+ if env exists resin_set_kernel_root; then
+     setenv bootargs "${bootargs} ${os_cmdline} "
+     run balena_fdt_load_crc_save;
+-    if load ${devtype} ${resin_dev_index}:${resin_root_part} ${a_zImage} boot/${kernelimage} ; then
++    if load ${devtype} ${resin_dev_index}:${resin_root_part} ${a_zImage_gz} boot/${kernelimage} && unzip ${a_zImage_gz} ${a_zImage} ; then
++         if env exists balena_kernel_load_crc_save; then run balena_kernel_load_crc_save; run balena_fdt_load_crc_check; run balena_kernel_load_crc_check; fi; ${bootcommand} ${a_zImage} - ${a_fdt}
++    elif load ${devtype} ${resin_dev_index}:${resin_root_part} ${a_zImage} boot/${kernelimage_raw} ; then
+          if env exists balena_kernel_load_crc_save; then run balena_kernel_load_crc_save; run balena_fdt_load_crc_check; run balena_kernel_load_crc_check; fi; ${bootcommand} ${a_zImage} - ${a_fdt}
+     fi;
+     echo "Error loading Balena kernel image"
+ fi;
+ 
+-if load ${devtype} ${devnum}:2 ${a_zImage} boot/${kernelimage} ; then
++if load ${devtype} ${devnum}:2 ${a_zImage_gz} boot/${kernelimage} && unzip ${a_zImage_gz} ${a_zImage} ; then
++	${bootcommand} ${a_zImage} - ${a_fdt}
++elif load ${devtype} ${devnum}:2 ${a_zImage} boot/${kernelimage_raw} ; then
+ 	${bootcommand} ${a_zImage} - ${a_fdt}
+ fi
+ echo "Error loading kernel image"
