@@ -11,6 +11,7 @@ We backport https://lore.kernel.org/all/20210818070209.1540451-1-michal.vokac@ys
 the hardware based on imx8mm-em.dts
 
 Signed-off-by: Florin Sarbu <florin@balena.io>
+Upstream-Status: Backport [https://lore.kernel.org/all/20210818070209.1540451-1-michal.vokac@ysoft.com/]
 ---
  arch/arm64/boot/dts/freescale/imx8mm-em.dts | 10 ++++++++++
  1 file changed, 10 insertions(+)
