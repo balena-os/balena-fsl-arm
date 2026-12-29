@@ -1,4 +1,46 @@
 - commits:
+    - subject: Update layers/meta-balena to 8b6f50142517978783d1da21b62c3e8571e9179d
+      hash: a6ecac76ddfd6ad187b05e48290a86fe61058fdc
+      body: Update layers/meta-balena
+      footer:
+        Changelog-entry: Update layers/meta-balena to 8b6f50142517978783d1da21b62c3e8571e9179d
+        changelog-entry: Update layers/meta-balena to 8b6f50142517978783d1da21b62c3e8571e9179d
+      author: balena-renovate[bot]
+      nested:
+        - commits:
+            - subject: sanitize upgrade_available
+              hash: 4b32ddd4ae975ea8e7802215102e229cf718eccd
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Yann CARDAILLAC <yann.cardaillac@balena.io>
+                signed-off-by: Yann CARDAILLAC <yann.cardaillac@balena.io>
+              author: Yann CARDAILLAC
+              nested: []
+          version: meta-balena-9.4.7
+          title: ""
+          date: 2026-12-23T11:13:34.705Z
+        - commits:
+            - subject: fix kirstone exposure to cve-2026-13595
+              hash: e488c391b9b5e517280a3c3771abd288041d3230
+              body: |
+                backport patch https://github.com/util-linux/util-linux/commit/c0186f14fbdb02f64c8e0ba701ce727ea764ff4c
+                that fixes cve-2026-13595
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Yann CARDAILLAC <yann.cardaillac@balena.io>
+                signed-off-by: Yann CARDAILLAC <yann.cardaillac@balena.io>
+              author: Yann CARDAILLAC
+              nested: []
+          version: meta-balena-9.4.6
+          title: ""
+          date: 2026-12-22T14:20:57.290Z
+  version: 9.4.7
+  title: ""
+  date: 2026-12-29T09:58:41.791Z
+- commits:
     - subject: Update balena-yocto-scripts to 2cc58c53756631b59ebd01df7f5f879e6bc1da4d
       hash: 9e5d920c75883b80ac908d3dc347a3dfd221ca82
       body: Update balena-yocto-scripts
