@@ -1,4 +1,29 @@
 - commits:
+    - subject: Update contracts to ea82246373e4e759b2e04f2d0507205f22a6e999
+      hash: d81c7b7f74ff082ae8f72238bba21d1d1a0597ad
+      body: Update contracts
+      footer:
+        Changelog-entry: Update contracts to ea82246373e4e759b2e04f2d0507205f22a6e999
+        changelog-entry: Update contracts to ea82246373e4e759b2e04f2d0507205f22a6e999
+      author: balena-renovate[bot]
+      nested:
+        - commits:
+            - subject: "hw.device-type: Add new public DT Forecr DSBOARD-ORNX Orin NX 16GB"
+              hash: 7c342ea273693fbf8a52248739a31d2c7008638a
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alexandru Costache <alexandru@balena.io>
+                signed-off-by: Alexandru Costache <alexandru@balena.io>
+              author: Alexandru Costache
+          version: contracts-2.0.153
+          title: ""
+          date: 2026-12-15T13:49:56.484Z
+  version: 9.4.7+rev2
+  title: ""
+  date: 2026-12-29T20:55:56.284Z
+- commits:
     - subject: Update balena-yocto-scripts to 0d6da848b46e1b399fc46fc5e0abfa4a50140166
       hash: 05bcc6dfbd8883fcbe7ef64b8c1166af7d98c05f
       body: Update balena-yocto-scripts
